@@ -1,0 +1,11 @@
+# Using Hypothesis Testing to Determine Relationships
+
+To the best of our ability, we want to ask questions of the form "does $X$ impact $Y$." Specifically, we will consider the case where the explanatory variable is categorical and the response variable is quantitative. For example:
+
+* Is there a relationship between year in college and GPA?
+* Do athletes have a lower resting heart rate?
+* Does home price differ by neighborhood?
+* Is there a relationship between college major and salary?
+* Does amount of time spent at the gym differ by gender?
+
+There are *many* ways we can examine these relationships under the umbrella of statistics. Here we will only scratch the surface. 

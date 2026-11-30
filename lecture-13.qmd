@@ -162,3 +162,81 @@ Since the p-value is less than our significance level we reject the null hypothe
 
 We can do the entire test via StatCrunch by selecting: Stats -- T Stats -- One Sample -- With Summary. Entering in our data will give us the same p-value as computed above. 
 :::
+
+## One Sample Testing Summary
+
+In this Topic we learned about one sample testing for mean and proportions. For means, we learned the difference between a z-test and a t-test (we always use a z-test for proportions). Here we want to break down which is the correct test and the process to summarize each process.
+
+### 1. Are we dealing with proportions or means? {-}
+
+First determine whether the test is about proportions or means. If the statement is about a *categorical* variables, then it is proportions. You will see language like: *"X% of individuals..."* , *"X out of Y people..."* . If the statement is about a *quantitative* variable use means. Typically you will see the phrasing *"the average..."*  in the statement. 
+
+If the correct test is a test for *proportions* skip to 3. 
+
+### 2. Test for Means {-}
+
+If you determine that the test is about means, now you need to determine if you are doing a z-test or a t-test. Do a z-test only if the *population* standard deviation is given. You should explicitly look for the word population or the symbol $\sigma$. If you only are given the standard deviation in the context of the *sample* or only given a dataset and no explicit standard deviation, then do a t-test.
+
+If the correct test is a z-test for means, skip to step 4. If the correct test is a t-test for means, skip to step 5. 
+
+### 3. Z-Test for Proportions {-}
+
+1. State null and alternative hypothesis. Your null hypothesis should be of the form, $H_0: p = p_0$. Remember $H_a$ should either be $\neq$, $>$, or $<$ depending on the context in the problem statement. 
+2. Check conditions for the test are met. In this case, 
+
+$$np_0 \geq 10 \text{ and } n(1-p_0) \geq 10.$$
+
+3. Compute the z-score using the formula,
+
+$$z = \frac{\hat{p}-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$$
+
+4. Compute the p-value (using the Normal Calculator). If your test is one-sided, the inequality in your probability should match the inequality in your null hypothesis,
+
+$$H_a: p < p_0 \implies P(Z < z)$$
+
+$$H_a: p > p_0 \implies P(Z > z)$$
+
+If you test is two-sided use $2P(Z>z)$ if $z > 0$ and $2P(Z<z)$ if $z<0$.
+
+
+5. State the conclusion by comparing your p-value to $\alpha$. 
+
+### 4. Z-Test for Means {-}
+
+1. State null and alternative hypothesis. Your null hypothesis should be of the form, $H_0: \mu = \mu_0$. Remember $H_a$ should either be $\neq$, $>$, or $<$ depending on the context in the problem statement. 
+2. Check conditions for the test are met. In this case, $n \geq 30$ or the population distribution is normal.
+3. Compute the z-score using the formula,
+
+$$z = \frac{\bar{x}-\mu_0}{\frac{\sigma}{\sqrt{n}}}$$
+
+4. Compute the p-value (using the Normal Calculator). If your test is one-sided, the inequality in your probability should match the inequality in your null hypothesis,
+
+$$H_a: \mu < \mu_0 \implies P(Z < z)$$
+
+$$H_a: \mu > \mu_0 \implies P(Z > z)$$
+
+If you test is two-sided use $2P(Z>z)$ if $z > 0$ and $2P(Z<z)$ if $z<0$.
+
+
+5. State the conclusion by comparing your p-value to $\alpha$. 
+
+### 5. T-Test for Means {-}
+
+1. State null and alternative hypothesis. Your null hypothesis should be of the form, $H_0: \mu = \mu_0$. Remember $H_a$ should either be $\neq$, $>$, or $<$ depending on the context in the problem statement. 
+2. Check conditions for the test are met. In this case, $n \geq 30$ or the population distribution is normal.
+3. Compute the z-score using the formula,
+
+$$t = \frac{\bar{x}-\mu_0}{\frac{s}{\sqrt{n}}}$$
+
+4. Compute the p-value (using the T-distribution Calculator). If your test is one-sided, the inequality in your probability should match the inequality in your null hypothesis,
+
+$$H_a: \mu < \mu_0 \implies P(T < t)$$
+
+$$H_a: \mu > \mu_0 \implies P(T > t)$$
+
+If you test is two-sided use $2P(T>t)$ if $t > 0$ and $2P(T<t)$ if $t<0$.
+
+
+5. State the conclusion by comparing your p-value to $\alpha$. 
+
+

@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./lecture-14.html" rel="next">
 <link href="./lecture-12.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -225,6 +226,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">More One Sample Hypothesis Testing</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lecture-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Using Hypothesis Testing to Determine Relationships</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -238,6 +245,14 @@ window.Quarto = {
   <li><a href="#hypothesis-tests-for-means" id="toc-hypothesis-tests-for-means" class="nav-link active" data-scroll-target="#hypothesis-tests-for-means"><span class="header-section-number">13.1</span> Hypothesis Tests for Means</a></li>
   <li><a href="#one-sample-z-test" id="toc-one-sample-z-test" class="nav-link" data-scroll-target="#one-sample-z-test"><span class="header-section-number">13.2</span> One Sample z-Test</a></li>
   <li><a href="#one-sample-t-test" id="toc-one-sample-t-test" class="nav-link" data-scroll-target="#one-sample-t-test"><span class="header-section-number">13.3</span> One Sample t-Test</a></li>
+  <li><a href="#one-sample-testing-summary" id="toc-one-sample-testing-summary" class="nav-link" data-scroll-target="#one-sample-testing-summary"><span class="header-section-number">13.4</span> One Sample Testing Summary</a>
+  <ul class="collapse">
+  <li><a href="#are-we-dealing-with-proportions-or-means" id="toc-are-we-dealing-with-proportions-or-means" class="nav-link" data-scroll-target="#are-we-dealing-with-proportions-or-means">1. Are we dealing with proportions or means?</a></li>
+  <li><a href="#test-for-means" id="toc-test-for-means" class="nav-link" data-scroll-target="#test-for-means">2. Test for Means</a></li>
+  <li><a href="#z-test-for-proportions" id="toc-z-test-for-proportions" class="nav-link" data-scroll-target="#z-test-for-proportions">3. Z-Test for Proportions</a></li>
+  <li><a href="#z-test-for-means" id="toc-z-test-for-means" class="nav-link" data-scroll-target="#z-test-for-means">4. Z-Test for Means</a></li>
+  <li><a href="#t-test-for-means" id="toc-t-test-for-means" class="nav-link" data-scroll-target="#t-test-for-means">5. T-Test for Means</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -419,8 +434,79 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</section>
+<section id="one-sample-testing-summary" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="one-sample-testing-summary"><span class="header-section-number">13.4</span> One Sample Testing Summary</h2>
+<p>In this Topic we learned about one sample testing for mean and proportions. For means, we learned the difference between a z-test and a t-test (we always use a z-test for proportions). Here we want to break down which is the correct test and the process to summarize each process.</p>
+<section id="are-we-dealing-with-proportions-or-means" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="are-we-dealing-with-proportions-or-means">1. Are we dealing with proportions or means?</h3>
+<p>First determine whether the test is about proportions or means. If the statement is about a <em>categorical</em> variables, then it is proportions. You will see language like: <em>“X% of individuals…”</em> , <em>“X out of Y people…”</em> . If the statement is about a <em>quantitative</em> variable use means. Typically you will see the phrasing <em>“the average…”</em> in the statement.</p>
+<p>If the correct test is a test for <em>proportions</em> skip to 3.</p>
+</section>
+<section id="test-for-means" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="test-for-means">2. Test for Means</h3>
+<p>If you determine that the test is about means, now you need to determine if you are doing a z-test or a t-test. Do a z-test only if the <em>population</em> standard deviation is given. You should explicitly look for the word population or the symbol <span class="math inline">\(\sigma\)</span>. If you only are given the standard deviation in the context of the <em>sample</em> or only given a dataset and no explicit standard deviation, then do a t-test.</p>
+<p>If the correct test is a z-test for means, skip to step 4. If the correct test is a t-test for means, skip to step 5.</p>
+</section>
+<section id="z-test-for-proportions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="z-test-for-proportions">3. Z-Test for Proportions</h3>
+<ol type="1">
+<li>State null and alternative hypothesis. Your null hypothesis should be of the form, <span class="math inline">\(H_0: p = p_0\)</span>. Remember <span class="math inline">\(H_a\)</span> should either be <span class="math inline">\(\neq\)</span>, <span class="math inline">\(&gt;\)</span>, or <span class="math inline">\(&lt;\)</span> depending on the context in the problem statement.</li>
+<li>Check conditions for the test are met. In this case,</li>
+</ol>
+<p><span class="math display">\[np_0 \geq 10 \text{ and } n(1-p_0) \geq 10.\]</span></p>
+<ol start="3" type="1">
+<li>Compute the z-score using the formula,</li>
+</ol>
+<p><span class="math display">\[z = \frac{\hat{p}-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}\]</span></p>
+<ol start="4" type="1">
+<li>Compute the p-value (using the Normal Calculator). If your test is one-sided, the inequality in your probability should match the inequality in your null hypothesis,</li>
+</ol>
+<p><span class="math display">\[H_a: p &lt; p_0 \implies P(Z &lt; z)\]</span></p>
+<p><span class="math display">\[H_a: p &gt; p_0 \implies P(Z &gt; z)\]</span></p>
+<p>If you test is two-sided use <span class="math inline">\(2P(Z&gt;z)\)</span> if <span class="math inline">\(z &gt; 0\)</span> and <span class="math inline">\(2P(Z&lt;z)\)</span> if <span class="math inline">\(z&lt;0\)</span>.</p>
+<ol start="5" type="1">
+<li>State the conclusion by comparing your p-value to <span class="math inline">\(\alpha\)</span>.</li>
+</ol>
+</section>
+<section id="z-test-for-means" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="z-test-for-means">4. Z-Test for Means</h3>
+<ol type="1">
+<li>State null and alternative hypothesis. Your null hypothesis should be of the form, <span class="math inline">\(H_0: \mu = \mu_0\)</span>. Remember <span class="math inline">\(H_a\)</span> should either be <span class="math inline">\(\neq\)</span>, <span class="math inline">\(&gt;\)</span>, or <span class="math inline">\(&lt;\)</span> depending on the context in the problem statement.</li>
+<li>Check conditions for the test are met. In this case, <span class="math inline">\(n \geq 30\)</span> or the population distribution is normal.</li>
+<li>Compute the z-score using the formula,</li>
+</ol>
+<p><span class="math display">\[z = \frac{\bar{x}-\mu_0}{\frac{\sigma}{\sqrt{n}}}\]</span></p>
+<ol start="4" type="1">
+<li>Compute the p-value (using the Normal Calculator). If your test is one-sided, the inequality in your probability should match the inequality in your null hypothesis,</li>
+</ol>
+<p><span class="math display">\[H_a: \mu &lt; \mu_0 \implies P(Z &lt; z)\]</span></p>
+<p><span class="math display">\[H_a: \mu &gt; \mu_0 \implies P(Z &gt; z)\]</span></p>
+<p>If you test is two-sided use <span class="math inline">\(2P(Z&gt;z)\)</span> if <span class="math inline">\(z &gt; 0\)</span> and <span class="math inline">\(2P(Z&lt;z)\)</span> if <span class="math inline">\(z&lt;0\)</span>.</p>
+<ol start="5" type="1">
+<li>State the conclusion by comparing your p-value to <span class="math inline">\(\alpha\)</span>.</li>
+</ol>
+</section>
+<section id="t-test-for-means" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="t-test-for-means">5. T-Test for Means</h3>
+<ol type="1">
+<li>State null and alternative hypothesis. Your null hypothesis should be of the form, <span class="math inline">\(H_0: \mu = \mu_0\)</span>. Remember <span class="math inline">\(H_a\)</span> should either be <span class="math inline">\(\neq\)</span>, <span class="math inline">\(&gt;\)</span>, or <span class="math inline">\(&lt;\)</span> depending on the context in the problem statement.</li>
+<li>Check conditions for the test are met. In this case, <span class="math inline">\(n \geq 30\)</span> or the population distribution is normal.</li>
+<li>Compute the z-score using the formula,</li>
+</ol>
+<p><span class="math display">\[t = \frac{\bar{x}-\mu_0}{\frac{s}{\sqrt{n}}}\]</span></p>
+<ol start="4" type="1">
+<li>Compute the p-value (using the T-distribution Calculator). If your test is one-sided, the inequality in your probability should match the inequality in your null hypothesis,</li>
+</ol>
+<p><span class="math display">\[H_a: \mu &lt; \mu_0 \implies P(T &lt; t)\]</span></p>
+<p><span class="math display">\[H_a: \mu &gt; \mu_0 \implies P(T &gt; t)\]</span></p>
+<p>If you test is two-sided use <span class="math inline">\(2P(T&gt;t)\)</span> if <span class="math inline">\(t &gt; 0\)</span> and <span class="math inline">\(2P(T&lt;t)\)</span> if <span class="math inline">\(t&lt;0\)</span>.</p>
+<ol start="5" type="1">
+<li>State the conclusion by comparing your p-value to <span class="math inline">\(\alpha\)</span>.</li>
+</ol>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -831,6 +917,9 @@ window.Quarto = {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./lecture-14.html" class="pagination-link" aria-label="Using Hypothesis Testing to Determine Relationships">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Using Hypothesis Testing to Determine Relationships</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
