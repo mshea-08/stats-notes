@@ -8,4 +8,176 @@ To the best of our ability, we want to ask questions of the form "does $X$ impac
 * Is there a relationship between college major and salary?
 * Does amount of time spent at the gym differ by gender?
 
-There are *many* ways we can examine these relationships under the umbrella of statistics. Here we will only scratch the surface. 
+There are *many* ways we can examine these relationships under the umbrella of statistics. Here we will only scratch the surface. We can think of the population as being split into *sub-populations* based on the (categorical) explanatory variable.
+
+::: {#exm-subpop}
+We are investigating whether athletes have a lower resting heart rate at a college. We can split the population into athletes and non-athletes (NARPs if you like), these are our *sub-populations*.
+:::
+
+Next we want to know if our response variable (categorical) is different based for each population. To accomplish this, we measure the response variable for a sample of each sub-population. 
+
+::: {#exm-subpop2}
+We can test the mean resting heart rate among a random sample of athlete and a random sample of non-athletes. 
+:::
+
+We can then use *hypothesis testing* to determine if there is a significant difference in the two populations.
+
+
+::: {.callout-important}
+## Paired Tests
+The 8.1 readings also discuss a *paired* test, where we measure before and after effects. I am going to postpone this conversation until after we talk about independent samples test. 
+:::
+
+
+## Two Sample t-Test
+
+The two sample t-Test is used when we want to compare means from samples that are independent of one another. The situation in @exm-subpop and @exm-subpop2 are great examples of this. In general, the two-sample t-test is appropriate when we are trying to determine if some mean value differs in two sub-populations. The setup is the same as the one-sample t-test:
+
+0. Check we can apply the test. 
+1. State the hypotheses.
+2. Compute the t-score.
+3. Compute the p-value.
+4. State the conclusion. 
+
+The details are different though. Let's go through each of these steps and see the details. To do so, we will use the following example:
+
+::: {#exm-2samp-t-test}
+A city transportation planner wants to know whether residents of two neighborhoods, Magnolia and Queen Anne, have different average one-way commute times to work. She surveys a random sample of working adults from each neighborhood and records each person's typical one-way commute in minutes.
+
+| Neighborhood  | Sample size (n) | Sample mean (x̄) | Sample standard deviation (s) |
+|---------------|-----------------|------------------|-------------------------------|
+| Magnolia      | 142             | 31.8 minutes     | 11.4 minutes                  |
+| Queen Anne    | 156             | 28.6 minutes     | 10.2 minutes                  |
+
+At the 5% significance level, is there evidence that the mean commute time differs between residents of Magnolia and Queen Anne?
+:::
+
+### 0. Check we can apply the test. {-}
+
+Both sample sizes are large, $n_1 = 142$ and $n_2 = 156$, so we can apply the test. If this was not the case, we would need the populations to be approximately normally distributed to continue. 
+
+Throughout this, we are going to use the index 1 to denote information about Magnolia commuters and the index 2 to denote information about the Queen Anne commuters. 
+
+### 1. State the hypotheses. {-}
+
+We write the null hypothesis as, 
+
+$$H_0: \; \mu_1 = \mu_2 \; (\text{or } \mu_1-\mu_2 = 0)$$
+
+In other words, the mean commute times are the same. In general, our null hypothesis supposes there is **no difference** in the sub-populations. The alternative hypothesis is, 
+
+$$H_a: \; \mu_1 \neq \mu_2 \; (\text{or } \mu_1-\mu_2 \neq 0)$$
+
+In other words, there is a difference in commute times between the neighborhoods. Note that this is a two-sided test because there is no directionality in the problem statement. 
+
+### 2. Compute the t-score. {-}
+
+To compute the t-score we need a different formula then in Topic 7. We use, 
+
+$$t = \frac{\bar{x}_1-\bar{x}_2}{\sqrt{\frac{s_1^2}{n_1}+ \frac{s_2^2}{n_2}}}$$
+
+This formula is a bit more complicated than Topic 7, unfortunately. There is some really interesting math going on under the hood about the sum of Normal random variables, but I won't bother you with that. :) Just have this formula available while you work to make your life easier. 
+
+For our example we get, 
+
+$$t = \frac{31.8-28.6}{\sqrt{\frac{11.4^2}{142}+ \frac{10.2^2}{156}}} = 2.544.$$
+
+### 3. Compute the p-value. {-}
+
+Recall that computing the p-value means using the T distribution. The T distribution requires a parameter called *degrees of freedom*. The degrees of freedom is now more complicated...
+
+$$DF \approx \frac{\left( \dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2} \right)^2}
+{\dfrac{\left( s_1^2 / n_1 \right)^2}{n_1 - 1} + \dfrac{\left( s_2^2 / n_2 \right)^2}{n_2 - 1}}$$
+
+Do not worry where this comes from. You do not need to memorize this, or even use it really (in practice just use StatCrunch). I'm only plugging in these numbers as a demo.
+
+$$DF \approx \frac{\left( \dfrac{11.4^2}{142} + \dfrac{10.2^2}{156} \right)^2}
+{\dfrac{\left( 11.4^2 / 142 \right)^2}{141} + \dfrac{\left( 10.2^2 / 156 \right)^2}{155}}
+\approx 284$$
+
+
+::: {.callout-tip}
+## Two-Sample z-Test
+
+When we dealt with a single sample in Topic 7 we introduced z-tests and t-tests. With the access to technology we currently have, in the clinical research setting there is no reason to not perform a t-test. It is worth mentioning though, that if you did a t-test here instead (by assuming the sample SDs were the population SDs) you would get basically identical results. This is because our degrees of freedom is very large, so our t distribution looks nearly identical to the normal one. 
+:::
+
+
+Now we can compute our p-value for our test (using the T Calculator),
+
+$$\text{p-val} = 2P(T > 2.544) = 0.0115.$$
+
+### 4. State the conclusion. {-}
+
+There is significant evidence to suggest that the mean commute time differs between the neighborhoods. 
+
+## More Practice
+
+We saw above that the by hand computations are quite long. We will almost always use StatCrunch (or an equivalent software) to perform the testing. 
+
+::: {#exm-babies}
+Very premature babies often stop breathing for short spells, and caffeine is a standard treatment for it. Researchers wanted to know whether caffeine given in the newborn period affects how children sleep years later. The study followed children, aged 5–12, who had been born very premature. As newborns, they had been randomly assigned, double-blind, to receive either caffeine or a placebo.
+
+At school age, each child had an overnight sleep study. One outcome was sleep latency, the number of minutes it takes to fall asleep:
+
+| Group               | n  | Mean (min) | SD (min) |
+|---------------------|----|------------|----------|
+| Caffeine as newborn | 95 | 16.2       | 18.6     |
+| Placebo as newborn  | 96 | 17.7       | 18.4     |
+
+At $\alpha=0.05$, is there evidence that mean sleep latency at school age differs between children who got neonatal caffeine and children who got placebo?
+:::
+
+
+::: {.callout-tip collapse="true"}
+## Answer 
+
+On StatCrunch we will select: Stats, T Stats, Two Sample, With Summary. Then you can enter the information from the table into the pop up.
+
+![Two sample t-test with summary prompt.](images/two_sample_t_test.png)
+
+The results contain the t-score and p-value.
+
+![Two sample t-test results.](images/two_sample_t_test_2.png)
+
+Based on the p-value, we should not reject the null hypothesis. In other words, there is no significant evidence to suggest the mean sleep latency time is different between children who were given caffeine and those who were not. 
+:::
+
+
+::: {#exm-penguins}
+Researchers at Palmer Station, Antarctica, measured penguins of several species nesting on nearby islands from 2007 to 2009. The file [penguin_flippers.csv](https://statcrunch.pearson.com/app/?dataid=5193938){target="blank"} contains the flipper length (in mm) of each Adelie and Chinstrap penguin in the study. At the 5% significance level, is there evidence that the mean flipper length differs between Adelie and Chinstrap penguins?
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer 
+
+On StatCrunch we will select: Stats, T Stats, Two Sample, With Data. Since the flipper length is given as a single column, we need to be careful about how we designate the two samples. StatCrunch is more straight forward if your two samples are in two different columns. 
+
+![Two sample t-test with data prompt.](images/two_sample_t_test_3.png)
+
+The **where** input is only necessary because the flipper lengths are all in a single column. If your species flipper lengths were two separate columns I would not need anything here. 
+
+The print out is the same as for any t-test. Base on the p-value (<0.0001) we should reject the null hypothesis, i.e. there is strong evidence that the flipper length differs between species. 
+:::
+
+## Confidence Intervals
+
+Just like in the one sample case, we can compute a confidence interval for the difference of means, $\mu_1-\mu_2$. Let's see this in action with an example
+
+::: {#exm-penguins2}
+Compute a 95% confidence interval for the difference of mean flipper lengths, where $\mu_1$ is the mean flipper length for Adelie penguins and $\mu_2$ is the mean flipper length for Chinstrap penguins. Interpret your results. 
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer 
+
+On StatCrunch we repeat the process described in the first penguin example, but we select confidence interval under **perform** instead of hypothesis test. 
+
+![Two sample confidence interval output.](images/confidence_interval.png)
+
+We are 95% confidence the difference between mean flipper length of Adelie penguins and of Chinstrap penguins is between -7.88 mm and -3.85 mm. 
+:::
+
+A two-sided test with significance level $\alpha$ and a confidence interval with confidence level $1-\alpha$ are giving the *same* information, just in different formats. Take the above example, we got a confidence interval at the 95% level of $(-7.88, -3.85)$, since this does not contain 0 we reject the null hypothesis at the 5% level. Similarly, since we rejected the null (at the 5% level) in @exm-penguins we know the confidence interval (at the 95% level) will not contain 0. 
+
+In @exm-babies we did not rejected the null at the 5% level. This means the 95% confidence interval will contain 0. Go ahead and compute it for yourself!
