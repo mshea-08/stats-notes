@@ -598,5 +598,35 @@
     "crumbs": [
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Using Hypothesis Testing to Determine Relationships</span>"
     ]
+  },
+  {
+    "objectID": "lecture-15.html",
+    "href": "lecture-15.html",
+    "title": "15  Matched Pairs Tests",
+    "section": "",
+    "text": "15.1 Paired t-Test = One-Sample t-Test on the Difference\nIn the last set of notes we discussed the two-sample t-test for independent samples. Now we want to discuss the case of matched pairs. In the case of matched pairs, each individual in the first sample is matched with an individual in the second sample.\nThere are a lot of settings where this is natural. We might want to measure the response variable twice, once before and once after a treatment/intervention. Examples include:\nThe goal of pairing the samples is to minimize variation between participants. In the blood pressure example there may be other factors influencing a person’s blood pressure (family history, weight, other pre-existing conditions) and pairing the samples helps minimize this.\nMatched pairs don’t have to involve the same individual twice though. We can also pair the samples in other natural ways. For example:\nAs long as there is a methodological reason for pairing one can use a paired t-test!\nA two-sample matched pairs t-test is really just a one-sample t-test on the difference for each pair! Let’s go through the process with an example.\nWhen we do a paired t-test, our null and alternative hypotheses relate to the difference in the (paired) samples. Because of this, we use the notation \\(\\mu_d\\) to denote the mean of the difference.\n\\[H_0: \\; \\mu_d = 0\\]\n\\[H_a: \\; \\mu_d \\neq 0\\]\nOur null hypothesis translates to, the average difference between dominant and non-dominant hand reaction time is 0, and the alternative hypothesis translates to, there is a difference in average reaction time between dominant and non-dominant hand.\nNote that we should be clear how the difference is calculated. For this example we will do\n\\[\\text{dominant hand reaction time} - \\text{non-dominant hand reaction time}.\\]\nWhile the results of the test don’t depend on the order our interpretation of the results does.",
+    "crumbs": [
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Matched Pairs Tests</span>"
+    ]
+  },
+  {
+    "objectID": "lecture-15.html#paired-t-test-one-sample-t-test-on-the-difference",
+    "href": "lecture-15.html#paired-t-test-one-sample-t-test-on-the-difference",
+    "title": "15  Matched Pairs Tests",
+    "section": "",
+    "text": "Example 15.1 We will use this StatCrunch dataset. A class tested the reaction time of their dominant and non-dominant hands. Half the students were randomly assigned to use their dominant hand first, the other half their non-dominant hand. Use a paired t-test at the 5% significance level to determine whether there is a significant difference in reaction time between hands.\n\n\n\n\n\n\n\n\n\nPaired t-Test on StatCrunch\nAlmost always we will perform paired t-tests directly from datasets, thus we will mainly use StatCrunch for this. To do this we will go: Statistics, T Stats, Paired. We should select “dominant” for sample 1 and “non-dominant.” From this we get,\n\\[ t = -1.11\\]\nand\n\\[\\text{p-val} = 0.28,\\]\nso there is no significant evidence to suggest that the mean reaction time is different between people’s dominant and non-dominant hands.\nAs we said before, this is the same as a t-test on the difference. Let’s compute a third column which computes the difference explicitly. We will do this by going: Data, Compute, Expression. Then we input the following:\n\n\n\nColumn algebra in StatCrunch.\n\n\nThe quotations are necessary when the column name contains spaces, special characters or numbers.\n\n\n\n\n\n\nCautionColumn Computations in StatCrunch\n\n\n\nColumn computations in StatCrunch are not nearly as nice as Google Sheets or Excel.\n\n\nWith our new difference column, we can conduct a one-sample t-test. Notice that we get the same t and p values!\n\n\n15.1.1 A Note About Standard Deviations\nNote that I cannot compute \\(s_d\\) (the sample standard deviation on the difference) from \\(s_1\\) and \\(s_2\\). This is because we don’t know if or how the data from sample 1 and sample 2 are correlated. In order to compute \\(s_d\\) I need the dataset of differences.\n\n\n\n\n\n\nNoteCorrelation\n\n\n\nRecall that, generally, correlation tells us about the relationship between two variables. The correlation we typically use, Pearson’s, measures the the strength and direction of the linear relationship between two variables.",
+    "crumbs": [
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Matched Pairs Tests</span>"
+    ]
+  },
+  {
+    "objectID": "lecture-15.html#extra-practice",
+    "href": "lecture-15.html#extra-practice",
+    "title": "15  Matched Pairs Tests",
+    "section": "15.2 Extra Practice",
+    "text": "15.2 Extra Practice\n\nFor each prompt identify whether we should use: a one-sample z-test for proportions, a one-sample z-test for means, a one-sample t-test for means, a paired t-test (for means), or a two-sample t-test (for means). Write a sentence about what lead you to your choice.\n\nA researcher wants to know whether a new memory technique works. Twenty-five students take a vocabulary quiz, learn the technique, and then take a similar quiz a week later. The researcher compares each student’s two scores.\nA chip company claims that its family size bag contains 12 oz of chips. A customer suspects they’re under filled, so she measures the contents of 30 randomly selected bags.\nA school district claims that 85% of its seniors graduate on time. A reporter randomly samples 200 seniors from last year’s class and records whether each one graduated on time to test if the claim is true.\nA nutritionist wants to know whether people on a Mediterranean diet have lower average cholesterol than people on a standard American diet. She randomly selects 40 people who follow each diet and measures their cholesterol.\nA tire company wants to compare tread wear for two rubber compounds. On each of 15 cars, one front tire uses Compound A and the other uses Compound B. After 10,000 miles, the tread depth of every tire is measured.\nA biologist wants to know whether male and female sea turtles at a nesting site differ in average shell length. She measures 35 randomly selected males and 42 randomly selected females.\n\nStatCrunch data. Store A claims that 30% of their items are always on sale. Test this claim at the 5% significance level.\nStatCrunch data. Determine whether grocery items at Store B are cheaper on average than the same grocery item at Store A. Use a significance level of 0.05.\nStatCrunch data. At the 5% significance level, is there evidence that the mean price of organic items at Store A is higher than the mean price of conventional items?",
+    "crumbs": [
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Matched Pairs Tests</span>"
+    ]
   }
 ]
